@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------------------
+# .gitignore Unity - a placer a la RACINE du projet (a cote de Assets/,
+# Packages/, ProjectSettings/). C'est le fichier critique : sans lui, Git
+# essaie de versionner le dossier Library (plusieurs Go, regenere par Unity)
+# et le depot devient inutilisable sur le 2e PC.
+# ---------------------------------------------------------------------------
+
+# Dossiers generes par Unity (jamais versionnes, regeneres a l'ouverture)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+
+# Les .meta ne sont ignores que si l'asset correspondant est lui aussi ignore
+!/[Aa]ssets/**/*.meta
+
+# Plugin Rider auto-genere
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Cache Visual Studio
+.vs/
+
+# Cache Gradle (builds Android)
+.gradle/
+
+# Solutions et projets auto-generes par VS / Rider
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Meta files generes
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Rapport de crash Unity
+sysinfo.txt
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Crashlytics
+crashlytics-build.properties
+
+# Addressables packes
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+
+# StreamingAssets Android auto-generes
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Fichiers systeme
+.DS_Store
+Thumbs.db
+desktop.ini

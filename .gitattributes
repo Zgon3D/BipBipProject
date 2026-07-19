@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# .gitattributes Unity - a placer a la RACINE du projet (a cote de .gitignore).
+# Deux roles :
+#   1) Normaliser les fins de ligne (evite les faux diffs entre les deux PC).
+#   2) Envoyer les gros fichiers binaires (fbx, textures, audio...) dans
+#      Git LFS, pour ne pas gonfler l'historique du depot.
+# ---------------------------------------------------------------------------
+
+# Detection auto + normalisation des fins de ligne cote depot
+* text=auto
+
+# Sources et fichiers texte
+*.cs        text diff=csharp
+*.shader    text
+*.cginc     text
+*.hlsl      text
+*.json      text
+*.md        text
+*.txt       text
+*.uxml      text
+*.uss       text
+
+# Assets Unity au format YAML texte (Force Text active dans l'editeur)
+*.meta              text
+*.unity             text
+*.prefab            text
+*.asset             text
+*.mat               text
+*.anim              text
+*.controller        text
+*.physicMaterial    text
+
+# ---------------------------------------------------------------------------
+# Git LFS : gros binaires suivis hors de l'historique classique
+# ---------------------------------------------------------------------------
+
+# Modeles 3D
+*.fbx    filter=lfs diff=lfs merge=lfs -text
+*.FBX    filter=lfs diff=lfs merge=lfs -text
+*.obj    filter=lfs diff=lfs merge=lfs -text
+*.blend  filter=lfs diff=lfs merge=lfs -text
+*.dae    filter=lfs diff=lfs merge=lfs -text
+*.3ds    filter=lfs diff=lfs merge=lfs -text
+
+# Textures / images
+*.png    filter=lfs diff=lfs merge=lfs -text
+*.jpg    filter=lfs diff=lfs merge=lfs -text
+*.jpeg   filter=lfs diff=lfs merge=lfs -text
+*.tga    filter=lfs diff=lfs merge=lfs -text
+*.tif    filter=lfs diff=lfs merge=lfs -text
+*.tiff   filter=lfs diff=lfs merge=lfs -text
+*.psd    filter=lfs diff=lfs merge=lfs -text
+*.exr    filter=lfs diff=lfs merge=lfs -text
+*.hdr    filter=lfs diff=lfs merge=lfs -text
+
+# Audio
+*.wav    filter=lfs diff=lfs merge=lfs -text
+*.mp3    filter=lfs diff=lfs merge=lfs -text
+*.ogg    filter=lfs diff=lfs merge=lfs -text
+*.aif    filter=lfs diff=lfs merge=lfs -text
+*.aiff   filter=lfs diff=lfs merge=lfs -text
+
+# Video
+*.mp4    filter=lfs diff=lfs merge=lfs -text
+*.mov    filter=lfs diff=lfs merge=lfs -text
+
+# Polices
+*.ttf    filter=lfs diff=lfs merge=lfs -text
+*.otf    filter=lfs diff=lfs merge=lfs -text
+
+# Autres binaires
+*.unitypackage  filter=lfs diff=lfs merge=lfs -text
+*.dll           filter=lfs diff=lfs merge=lfs -text
