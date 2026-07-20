@@ -11,6 +11,11 @@ using UnityEngine.Serialization;
 //
 // Obstacle types:
 //  - Vehicle: occupies one lane, dodged by switching lane. Most rows.
+//  - Pickup: a second basic-car model, identical in behavior to the vehicle
+//    (one lane, fatal, dodged by a lane change). Rides INSIDE a vehicle row as
+//    an alternative to the standard car, chosen at random by pickupChance. Like
+//    the vehicle it is just an Obstacle with Kind = Vehicle on the prefab; no
+//    dedicated script. Pure visual variety.
 //  - Truck: same idea as a vehicle (one lane, fatal, dodged by a lane change)
 //    but roughly twice as long in Z. It rides INSIDE a vehicle row, taking a
 //    blocked lane in place of a car. Less common than cars, more common than
@@ -25,16 +30,17 @@ using UnityEngine.Serialization;
 // Fairness rules:
 //  - Two "hard" rows (herse or police) never appear back to back - at high
 //    speed the gap between rows drops below the reaction/jump time.
-//  - A vehicle row (cars and/or trucks) always leaves at least one free lane.
+//  - A vehicle row (cars, pickups and/or trucks) always leaves one free lane.
 //
 // Lane speed feel:
-//  - Rolling obstacles (cars, trucks, police) carry a small per-lane additive
-//    speed offset on their Obstacle component. Left lane is a touch slower than
-//    the world (takes longer to reach the player), right lane a touch faster
-//    (arrives sooner), center is neutral. This is cosmetic traffic flavor, not
-//    a fairness lever. The delta is kept small on purpose: rows spawn aligned
-//    (no Z stagger), so a tiny delta never lets a later row catch the one ahead
-//    within its lifetime. Herses (and any future static kind) are left at 0.
+//  - Rolling obstacles (cars, pickups, trucks, police) carry a small per-lane
+//    additive speed offset on their Obstacle component. Left lane is a touch
+//    slower than the world (takes longer to reach the player), right lane a
+//    touch faster (arrives sooner), center is neutral. This is cosmetic traffic
+//    flavor, not a fairness lever. The delta is kept small on purpose: rows
+//    spawn aligned (no Z stagger), so a tiny delta never lets a later row catch
+//    the one ahead within its lifetime. Herses (and any future static kind) are
+//    left at 0.
 //
 // Truck length note: a truck is longer in Z, so keep its TOTAL length below
 // spawnInterval. Otherwise a truck tail can still occupy a lane when the next
@@ -51,6 +57,14 @@ public class ObstacleSpawner : MonoBehaviour
     [FormerlySerializedAs("poolSize")]
     [SerializeField] private int vehiclePoolSize = 30;
     [SerializeField] private float obstacleY = 0.5f;
+
+    [Header("Pickup obstacle (basic car variant, one lane)")]
+    [SerializeField] private GameObject pickupPrefab;
+    [SerializeField] private int pickupPoolSize = 15;
+    [SerializeField] private float pickupY = 0.5f;         // match your pickup prefab pivot height
+    [Range(0f, 1f)]
+    [SerializeField] private float pickupChance = 0.3f;    // share of basic (non-truck) cars that
+                                                           // become a pickup instead of the berline
 
     [Header("Truck obstacle (long vehicle, one lane)")]
     [SerializeField] private GameObject truckPrefab;
@@ -110,6 +124,7 @@ public class ObstacleSpawner : MonoBehaviour
     public float StartSpeed => startSpeed;
 
     private ObstaclePool vehiclePool;
+    private ObstaclePool pickupPool;
     private ObstaclePool truckPool;
     private ObstaclePool hersePool;
     private ObstaclePool policePool;
@@ -130,6 +145,8 @@ public class ObstacleSpawner : MonoBehaviour
         currentSpeed = startSpeed;
 
         vehiclePool = new ObstaclePool(vehiclePrefab, transform, vehiclePoolSize);
+        if (pickupPrefab != null)
+            pickupPool = new ObstaclePool(pickupPrefab, transform, pickupPoolSize);
         if (truckPrefab != null)
             truckPool = new ObstaclePool(truckPrefab, transform, truckPoolSize);
         if (hersePrefab != null)
@@ -300,8 +317,9 @@ public class ObstacleSpawner : MonoBehaviour
     }
 
     // Lane-based obstacles: one guaranteed-free lane, maybe block the others.
-    // Each blocked lane holds a car or, less often, a long truck.
-    // Result: rows of 0, 1 or 2 obstacles, always leaving at least one path.
+    // Each blocked lane holds a car (berline or pickup) or, less often, a long
+    // truck. Result: rows of 0, 1 or 2 obstacles, always leaving at least one
+    // path.
     private void EmitVehicleRow()
     {
         int freeLane = Random.Range(0, 3);
@@ -316,13 +334,17 @@ public class ObstacleSpawner : MonoBehaviour
         }
     }
 
-    // A blocked lane gets a truck with probability truckChance, else a car.
-    // The truck is just a longer vehicle; both are fatal (Obstacle Kind =
-    // Vehicle on the prefab). If no truck prefab/pool is set, always a car.
+    // A blocked lane gets, in order of priority: a truck (truckChance), else a
+    // pickup (pickupChance among the remaining basic cars), else the standard
+    // berline. Trucks, pickups and berlines are all fatal vehicles (Obstacle
+    // Kind = Vehicle). A missing prefab/pool simply falls through to the next
+    // option, so removing a prefab never breaks generation.
     private void SpawnLaneObstacle(int lane)
     {
         if (truckPool != null && Random.value < truckChance)
             SpawnTruck(lane);
+        else if (pickupPool != null && Random.value < pickupChance)
+            SpawnPickup(lane);
         else
             SpawnVehicle(lane);
     }
@@ -338,6 +360,21 @@ public class ObstacleSpawner : MonoBehaviour
         float modifier = LaneSpeedModifier(lane);
         ApplyModifier(obj, modifier);
         active.Add(new ActiveObstacle { obj = obj, pool = vehiclePool, speedModifier = modifier });
+    }
+
+    // A pickup is a plain lane vehicle, identical to the berline in placement
+    // and behavior - only the model differs. Same lane speed offset as any car.
+    private void SpawnPickup(int lane)
+    {
+        GameObject obj = pickupPool.Get();
+        if (obj == null)
+            return; // pool exhausted: raise pickupPoolSize if this happens often
+
+        float x = (lane - 1) * laneOffset;
+        obj.transform.position = new Vector3(x, pickupY, spawnZ);
+        float modifier = LaneSpeedModifier(lane);
+        ApplyModifier(obj, modifier);
+        active.Add(new ActiveObstacle { obj = obj, pool = pickupPool, speedModifier = modifier });
     }
 
     // Same placement as a car - the prefab carries the extra Z length through

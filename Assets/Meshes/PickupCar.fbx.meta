@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: cc5800036ea413242b9231e866d080c0
+guid: ba16f5e3c3c3ec6438bc2eb224b83d3e
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
@@ -7,13 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Black
-    second: {fileID: 2100000, guid: 063bb8675d7267c46a4b16885543b096, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Glass
-    second: {fileID: 2100000, guid: 38ec451a0c7b79b4186987f1bb96e414, type: 2}
+      name: Atlas
+    second: {fileID: 2100000, guid: e69de7916a42cd049963ebe53ad9e36b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

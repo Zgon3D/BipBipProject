@@ -2238,6 +2238,10 @@ MonoBehaviour:
   vehiclePrefab: {fileID: 7716237618701963015, guid: 1419b973ce5189142969b90e651dab3f, type: 3}
   vehiclePoolSize: 30
   obstacleY: 0
+  pickupPrefab: {fileID: 7716237618701963015, guid: 51d568af2bffda140a0702ae5aa9d300, type: 3}
+  pickupPoolSize: 15
+  pickupY: 0.05
+  pickupChance: 0.2
   truckPrefab: {fileID: 7716237618701963015, guid: beeb1c77325f7b84f9a843bfc2294835, type: 3}
   truckPoolSize: 10
   truckY: 0

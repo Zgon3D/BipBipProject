@@ -3,7 +3,12 @@ guid: 3667043f3b6524843b6b0e623990ca15
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Atlas
+    second: {fileID: 2100000, guid: e69de7916a42cd049963ebe53ad9e36b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
