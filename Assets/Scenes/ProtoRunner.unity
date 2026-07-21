@@ -3368,6 +3368,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1703898014}
   - component: {fileID: 1703898015}
+  - component: {fileID: 1703898016}
   m_Layer: 0
   m_Name: TouchInputTester
   m_TagString: Untagged
@@ -3397,7 +3398,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1703898013}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b593e14b3ca7e0c4e908211b43b32fbd, type: 3}
   m_Name: 
@@ -3406,6 +3407,25 @@ MonoBehaviour:
   moveZoneHeight: 0.3
   restartZoneHeight: 0.18
   leftRightSplit: 0.5
+  enableMouseFallback: 1
+  showZones: 1
+--- !u!114 &1703898016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703898013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf73e255f568770439b2cc493d0a998c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TouchInputSwipeTester
+  inputHandler: {fileID: 1010954455}
+  controlZoneHeight: 0.3
+  middleLaneWidth: 0.34
+  restartZoneHeight: 0.18
+  dragThreshold: 0.05
   enableMouseFallback: 1
   showZones: 1
 --- !u!1 &1965295829
